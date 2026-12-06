@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { profile, projects } from "@/lib/portfolio";
+import { cvFile, profile, projects } from "@/lib/portfolio";
 export const navigation = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
@@ -144,12 +144,14 @@ export function Page({ children }: { children: ReactNode }) {
 export function CVButton({ compact = false }: { compact?: boolean }) {
   return (
     <Button
+      asChild
       variant="ghost"
       className={compact ? "" : "cv-button"}
-      disabled
-      title="CV document pending upload"
+      title="Download Kushagra Brandy's CV"
     >
-      <Download /> Download CV
+      <a href={cvFile.url} download={cvFile.filename}>
+        <Download /> Download CV
+      </a>
     </Button>
   );
 }

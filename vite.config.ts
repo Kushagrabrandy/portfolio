@@ -8,8 +8,16 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { NitroConfig } from "nitro/types";
+
+// The wrapper forwards Nitro options but exposes only a narrow subset in its types.
+const deploymentAssets = {
+  output: {},
+  publicAssets: [{ dir: "public/images", baseURL: "/images", fallthrough: false, maxAge: 0 }],
+} satisfies NitroConfig;
 
 export default defineConfig({
+  nitro: deploymentAssets,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,10 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Portfolio architecture
+
 - Keep the portfolio on TanStack Start with separate content routes and shared header/footer; this preserves typed navigation and distinct page metadata.
 - Keep professional facts and project contributions in the browser-safe portfolio data module; this avoids inconsistent claims across pages.
-- The contact form creates a validated email draft and explicitly reports that delivery happens in the visitor’s email app; never imply a server sent a message.
+- Submit the contact form directly to the owner's FormSubmit endpoint with native validation and provider CAPTCHA; delivery requires owner activation and must never be reported as confirmed without evidence.
 - Use semantic design tokens in the global stylesheet and source-controlled CDN asset pointers; this keeps the visual system consistent and media externalized.
+- Explicitly include the self-hosted image directory in Nitro public assets; this keeps external deployments independent of Lovable asset serving.

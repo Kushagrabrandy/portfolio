@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { Page, PageHeading } from "@/components/portfolio/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { profile, buildContactDraft } from "@/lib/portfolio";
+import { profile, contactFormAction } from "@/lib/portfolio";
 import { pageHead } from "@/lib/page-head";
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -16,19 +15,6 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 function Contact() {
-  const [draft, setDraft] = useState<string | null>(null);
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const url = buildContactDraft({
-      name: String(data.get("name") ?? "").trim(),
-      email: String(data.get("email") ?? "").trim(),
-      subject: String(data.get("subject") ?? "").trim(),
-      message: String(data.get("message") ?? "").trim(),
-    });
-    setDraft(url);
-    window.location.href = url;
-  }
   return (
     <Page>
       <PageHeading
@@ -70,7 +56,17 @@ function Contact() {
             </div>
           </div>
         </div>
-        <form className="contact-form" onSubmit={submit}>
+        <form className="contact-form" action={contactFormAction} method="POST">
+          <input type="hidden" name="_subject" value="New portfolio contact message" />
+          <input type="hidden" name="_template" value="table" />
+          <input
+            type="text"
+            name="_honey"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <div className="form-row">
             <div>
               <label htmlFor="name">Your name</label>
@@ -118,20 +114,9 @@ function Contact() {
             />
           </div>
           <Button type="submit" size="lg" className="self-start">
-            Compose Email <ArrowUpRight />
+            Send Message <ArrowUpRight />
           </Button>
-          <p className="form-note">
-            Opens your email app with your message ready to send. Nothing is sent automatically.
-          </p>
-          {draft && (
-            <p className="form-note" role="status">
-              Your email draft is ready. If your email app didn't open,{" "}
-              <a className="text-link" href={draft}>
-                open the draft again <ArrowUpRight size={12} />
-              </a>{" "}
-              or email {profile.email} directly.
-            </p>
-          )}
+          <p className="form-note">Messages are processed by FormSubmit and sent to my email.</p>
         </form>
       </div>
     </Page>

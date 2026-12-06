@@ -1,6 +1,20 @@
 import { describe, it, expect } from "vitest";
-import { profile, projects, education, buildContactDraft } from "./portfolio";
+import {
+  profile,
+  projects,
+  education,
+  buildContactDraft,
+  contactFormAction,
+  cvFile,
+} from "./portfolio";
 describe("Supplied portfolio facts", () => {
+  it("downloads the supplied CV with a professional filename", () => {
+    expect(cvFile.url).toBe("/documents/Kushagra-Brandy-CV.pdf");
+    expect(cvFile.filename).toBe("Kushagra-Brandy-CV.pdf");
+  });
+  it("delivers the contact form to the owner through FormSubmit", () => {
+    expect(contactFormAction).toBe("https://formsubmit.co/kushagrabrandy.fi@gmail.com");
+  });
   it("uses the supplied contact destination", () => {
     expect(profile.email).toBe("kushagrabrandy.fi@gmail.com");
     expect(profile.phone).toBe("+358 41 3277537");

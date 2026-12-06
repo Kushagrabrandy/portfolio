@@ -1,9 +1,15 @@
 export const profile = {
   name: "Kushagra Brandy",
+  siteName: "Kushagra Brandy - Portfolio",
   email: "kushagrabrandy.fi@gmail.com",
   phone: "+358 41 3277537",
   location: "Joroinen, Finland",
 };
+export const contactFormAction = `https://formsubmit.co/${profile.email}`;
+export const cvFile = {
+  url: "/documents/Kushagra-Brandy-CV.pdf",
+  filename: "Kushagra-Brandy-CV.pdf",
+} as const;
 export const skillGroups = [
   { name: "Programming", skills: ["Python", "C++", "Java", "JavaScript", "TypeScript"] },
   { name: "Frontend", skills: ["HTML5", "CSS3", "React.js", "Next.js", "Responsive Web Design"] },

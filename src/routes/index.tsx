@@ -19,6 +19,7 @@ export const Route = createFileRoute("/")({
     pageHead(
       "Full-Stack Developer & ICT Professional",
       "Kushagra Brandy, Full-Stack Web Developer and ICT Professional in Finland. Explore projects, technical skills and 8+ years of IT experience.",
+      true,
     ),
   component: Index,
 });
